@@ -216,14 +216,13 @@ _(поки що порожньо)_
 
 ```markdown
 # 🚀 Deployment Configuration
+# ⚠️ Цей файл в .gitignore — він не потрапить в GitHub
 
-> ⚠️ НЕ комітити цей файл якщо він містить реальні паролі чи SSH ключі!
-> Додай у .gitignore: `echo ".ai-context/DEPLOY_CONFIG.md" >> .gitignore`
+## SSH / Access
 
-## SSH Connection
-
-- **SSH_KEY**: ~/.ssh/id_ed25519
 - **SERVER**: {{SERVER_IP}}
+- **SSH_KEY**: ~/.ssh/id_ed25519
+- **SERVER_PASSWORD**: {{PASSWORD_IF_NO_SSH}}  ← видали якщо не використовуєш
 
 ## App Config
 
@@ -236,7 +235,25 @@ _(поки що порожньо)_
 - [Специфічні нотатки по деплою цього проекту]
 ````
 
-Якщо деплою немає — пропусти цей файл.
+> [!CAUTION]
+> **Одразу після створення файлу** — виконай ці два кроки:
+>
+> **1.** Додай в `.gitignore` (пошукай чи вже є `.gitignore`, якщо є — дописати рядок, якщо ні — створити):
+>
+> ```
+> # Secret deploy config — never commit
+> .ai-context/DEPLOY_CONFIG.md
+> ```
+>
+> **2.** Перевір що файл захищений:
+>
+> ```bash
+> git status
+> ```
+>
+> `DEPLOY_CONFIG.md` **не повинен** фігурувати в списку. Якщо фігурує — `.gitignore` не спрацював, зупинись і виправ.
+
+Якщо деплою немає — пропусти цей крок повністю.
 
 ---
 
